@@ -32,16 +32,16 @@ export async function HotelStructuredData() {
       { "@type": "LocationFeatureSpecification", name: "Rooftop swimming pool" },
       { "@type": "LocationFeatureSpecification", name: "Banquet and event facilities" },
     ],
-    // TODO: contact.phone and contact.email are empty ("coming soon") until the
-    // hotel provides them — leave blank rather than invent values.
+    // Official numbers are supplied via the central contact configuration.
+    hasMap: contact.directionsUrl,
     ...(contact.phone && {
       telephone: contact.phone,
-      contactPoint: {
+      contactPoint: contact.phones.map((phone, index) => ({
         "@type": "ContactPoint",
-        telephone: contact.phone,
-        contactType: "reservations",
+        telephone: phone,
+        contactType: index === 0 ? "reservations" : "front desk",
         availableLanguage: ["en", "hi"],
-      },
+      })),
     }),
     ...(contact.email && { email: contact.email }),
   };

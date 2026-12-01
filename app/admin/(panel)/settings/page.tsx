@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 
 const CONTACT_KEYS: { key: string; label: string; group: string }[] = [
   { key: "contact.phone", label: "Front desk phone", group: "contact" },
+  { key: "contact.phoneAlt", label: "Alternate phone", group: "contact" },
   { key: "contact.whatsapp", label: "WhatsApp number", group: "contact" },
   { key: "contact.email", label: "Reservations email", group: "contact" },
   { key: "contact.address", label: "Address line", group: "contact" },

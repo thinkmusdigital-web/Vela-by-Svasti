@@ -3,6 +3,8 @@ import Link from "next/link";
 import { MediaImage } from "@/components/site/MediaImage";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
+import { ContactLinks } from "@/components/site/ContactLinks";
+import { MapPinIcon } from "@/components/site/icons";
 import { getContactDetails, getContentValue } from "@/lib/content";
 
 export const revalidate = 300;
@@ -40,26 +42,12 @@ export default async function LocationPage() {
             <address className="mt-6 text-[1.05rem] not-italic leading-relaxed text-ink">
               {contact.address}
             </address>
-            <div className="mt-6 space-y-3">
-              {contact.phone && (
-                <p>
-                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="link-underline text-ink">
-                    {contact.phone}
-                  </a>
-                </p>
-              )}
-              {contact.email && (
-                <p>
-                  <a href={`mailto:${contact.email}`} className="link-underline text-ink">
-                    {contact.email}
-                  </a>
-                </p>
-              )}
-              <p>
-                <a href={contact.directionsUrl} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
-                  Get Directions on Google Maps
-                </a>
-              </p>
+            <div className="mt-6">
+              <ContactLinks
+                contact={contact}
+                showDirections
+                directionsLabel="View on Google Maps"
+              />
             </div>
             <p className="mt-8 max-w-sm border-l-2 border-brass pl-5 text-[0.85rem] leading-relaxed text-fog">
               Exact map coordinates and nearby landmarks will be published once approved.
@@ -86,10 +74,15 @@ export default async function LocationPage() {
               <div className="relative aspect-[4/3] overflow-hidden border border-line bg-sand">
                 <MediaImage src="/images/hotel-exterior.jpg" alt="Vela by Svasti — vip square, Raipur" sizes="(min-width: 1400px) 755px, (min-width: 1024px) calc((100vw - 112px) * 0.583), 100vw" className="h-full w-full object-cover" />
                 <div className="absolute inset-x-0 bottom-0 bg-ink/85 p-5">
-                  <p className="text-[0.85rem] text-cream">
-                    A Google Map will appear here once the embed link is added in Admin → Website
-                    Content (contact.mapEmbedUrl).
-                  </p>
+                  <a
+                    href={contact.directionsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[0.82rem] font-semibold uppercase tracking-[0.16em] text-cream transition-colors hover:text-brass"
+                  >
+                    <MapPinIcon className="h-4 w-4" />
+                    View on Google Maps
+                  </a>
                 </div>
               </div>
             )}

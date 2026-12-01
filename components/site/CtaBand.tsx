@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getContactDetails, getContentValue } from "@/lib/content";
+import { ContactLinks } from "@/components/site/ContactLinks";
 import { TextEffect } from "@/components/core/text-effect";
 
 export async function CtaBand() {
@@ -34,14 +35,19 @@ export async function CtaBand() {
             Explore Rooms
           </Link>
         </div>
-        {contact.phone && (
-          <p className="mt-8 text-[0.85rem] uppercase tracking-[0.2em] text-cream/60">
-            Or call us directly —{" "}
-            <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="text-brass">
-              {contact.phone}
-            </a>
+        <div className="mt-8">
+          <p className="text-[0.85rem] uppercase tracking-[0.2em] text-cream/60">
+            Or reach us directly
           </p>
-        )}
+          <ContactLinks
+            contact={contact}
+            tone="dark"
+            layout="inline"
+            showEmail={false}
+            showDirections={false}
+            className="mt-3 justify-center"
+          />
+        </div>
       </div>
     </section>
   );

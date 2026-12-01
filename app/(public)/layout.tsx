@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { connection } from "next/server";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { FloatingWhatsApp } from "@/components/site/FloatingWhatsApp";
 import { HotelStructuredData } from "@/components/site/HotelStructuredData";
 
 export default async function PublicLayout({ children }: { children: ReactNode }) {
@@ -15,6 +16,7 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }

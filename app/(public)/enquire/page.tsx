@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EnquiryForm } from "@/components/forms/EnquiryForm";
+import { ContactLinks } from "@/components/site/ContactLinks";
 import { getContactDetails } from "@/lib/content";
 import { PUBLIC_ROOM_TYPES } from "@/lib/room-types";
 
@@ -80,31 +81,8 @@ export default async function EnquirePage({ searchParams }: PageProps) {
               <p className="eyebrow mb-5">Prefer to talk?</p>
               <address className="not-italic">
                 <p className="text-[0.95rem] leading-relaxed text-stone">{contact.address}</p>
-                {contact.phone && (
-                  <p className="mt-3">
-                    <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="font-display text-2xl text-ink hover:text-brass-deep">
-                      {contact.phone}
-                    </a>
-                  </p>
-                )}
-                <div className="mt-3 flex flex-col gap-2 text-[0.95rem]">
-                  {contact.whatsapp && (
-                    <a
-                      href={`https://wa.me/${contact.whatsapp.replace(/[^\d]/g, "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline text-ink"
-                    >
-                      WhatsApp us
-                    </a>
-                  )}
-                  {contact.email && (
-                    <a href={`mailto:${contact.email}`} className="link-underline text-ink">
-                      {contact.email}
-                    </a>
-                  )}
-                </div>
               </address>
+              <ContactLinks contact={contact} showDirections={false} className="mt-5" />
               <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                 <a href="#enquiry-form" className="btn-brass">
                   Submit Enquiry

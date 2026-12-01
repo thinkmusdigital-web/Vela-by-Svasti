@@ -1,5 +1,6 @@
 import "server-only";
 import { cache } from "react";
+import { CONTACT } from "@/lib/contact";
 import { isHttpUrl, safeEmbedUrl } from "@/lib/url";
 
 export const getContentMap = cache(async (): Promise<Record<string, string>> => {
@@ -27,7 +28,10 @@ export async function getContentJson<T>(key: string, fallback: T): Promise<T> {
 
 export interface ContactDetails {
   address: string;
+  /** Primary number, kept for existing callers. */
   phone: string;
+  /** Every official number, primary first. */
+  phones: string[];
   email: string;
   whatsapp: string;
   mapEmbedUrl: string;
@@ -39,12 +43,15 @@ export const getContactDetails = cache(async (): Promise<ContactDetails> => {
   const map = await getContentMap();
   const address = map["contact.address"] || "vip square, Raipur, Chhattisgarh";
 
+  const configuredPhones = [map["contact.phone"], map["contact.phoneAlt"]].filter(
+    (value): value is string => Boolean(value && value.trim()),
+  );
+  const phones = configuredPhones.length > 0 ? configuredPhones : [...CONTACT.phones];
+
   // Admin-editable URLs are allow-listed at render time: non-http(s) values
   // (e.g. javascript:) are dropped so they can never become active code.
   const configuredDirections = map["contact.directionsUrl"] || "";
-  const directionsUrl = isHttpUrl(configuredDirections)
-    ? configuredDirections
-    : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
+  const directionsUrl = isHttpUrl(configuredDirections) ? configuredDirections : CONTACT.directionsUrl;
   const mapEmbedUrl = safeEmbedUrl(map["contact.mapEmbedUrl"] || "");
 
   const socials = [
@@ -56,9 +63,10 @@ export const getContactDetails = cache(async (): Promise<ContactDetails> => {
 
   return {
     address,
-    phone: map["contact.phone"] || "",
+    phone: phones[0] ?? "",
+    phones,
     email: map["contact.email"] || "",
-    whatsapp: map["contact.whatsapp"] || "",
+    whatsapp: map["contact.whatsapp"] || CONTACT.whatsapp,
     mapEmbedUrl,
     directionsUrl,
     socials,

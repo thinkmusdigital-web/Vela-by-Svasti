@@ -32,16 +32,17 @@ const CONTENT: ContentSeed[] = [
     group: "Brand",
   },
 
-  // Contact (fill these in before launch — no values are invented)
+  // Contact (official details supplied by the hotel)
   {
     key: "contact.address",
     label: "Address",
     value: "vip square, Raipur, Chhattisgarh",
     group: "Contact",
   },
-  { key: "contact.phone", label: "Phone number", value: "", group: "Contact" },
+  { key: "contact.phone", label: "Phone number", value: "+91 7225-017706", group: "Contact" },
+  { key: "contact.phoneAlt", label: "Alternate phone number", value: "+91 7225-017700", group: "Contact" },
   { key: "contact.email", label: "Email address", value: "", group: "Contact" },
-  { key: "contact.whatsapp", label: "WhatsApp number", value: "", group: "Contact" },
+  { key: "contact.whatsapp", label: "WhatsApp number", value: "+91 7225-017700", group: "Contact" },
   {
     key: "contact.mapEmbedUrl",
     label: "Google Maps embed URL",
@@ -51,8 +52,8 @@ const CONTENT: ContentSeed[] = [
   },
   {
     key: "contact.directionsUrl",
-    label: "Get directions URL (blank = built from address)",
-    value: "",
+    label: "Google Maps location URL",
+    value: "https://maps.app.goo.gl/abkprBRwUzjS5frJ9",
     group: "Contact",
   },
 

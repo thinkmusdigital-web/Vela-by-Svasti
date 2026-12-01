@@ -9,6 +9,8 @@ import { RoomCard } from "@/components/site/RoomCard";
 import { TextEffect } from "@/components/core/text-effect";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Logo } from "@/components/site/Logo";
+import { ContactLinks } from "@/components/site/ContactLinks";
+import { MapPinIcon } from "@/components/site/icons";
 import { getContentValue, getContactDetails } from "@/lib/content";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
@@ -482,11 +484,24 @@ export default async function HomePage() {
               id="home-location"
             />
             <address className="mt-2 text-[1.05rem] not-italic text-ink">{contact.address}</address>
+            <ContactLinks
+              contact={contact}
+              layout="inline"
+              showEmail={false}
+              showDirections={false}
+              className="mt-5"
+            />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/location" className="btn-primary">
                 Visit Location Page
               </Link>
-              <a href={contact.directionsUrl} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <a
+                href={contact.directionsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                <MapPinIcon className="h-4 w-4" />
                 Get Directions
               </a>
             </div>

@@ -87,8 +87,8 @@ export async function Footer() {
         </div>
 
         <div>
-          <p className="eyebrow mb-5">Contact</p>
-          <ContactLinks contact={contact} showDirections={false} phoneWhatsappPair />
+          <p className="eyebrow mb-5">OR REACH US DIRECTLY</p>
+          <ContactLinks contact={contact} showDirections={false} />
           <Link href="/enquire" className="link-underline mt-4 inline-flex text-[0.92rem] text-ink">
             Enquire Now
           </Link>

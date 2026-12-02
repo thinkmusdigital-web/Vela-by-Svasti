@@ -24,7 +24,7 @@ export async function FloatingWhatsApp() {
         aria-hidden="true"
         className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-sm bg-espresso-deep px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-champagne opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:block"
       >
-        Chat on WhatsApp
+        WhatsApp
       </span>
     </a>
   );

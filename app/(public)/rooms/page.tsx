@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MediaImage } from "@/components/site/MediaImage";
 import { PageHero } from "@/components/site/PageHero";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { RoomCard } from "@/components/site/RoomCard";
 import { CtaBand } from "@/components/site/CtaBand";
 import { getContentValue } from "@/lib/content";
 import { PUBLIC_ROOM_TYPES } from "@/lib/room-types";
@@ -9,7 +10,7 @@ import { PUBLIC_ROOM_TYPES } from "@/lib/room-types";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Rooms",
+  title: "Rooms & Suites",
   description:
     "Explore rooms at Vela by Svasti, vip square, Raipur — more than 70 rooms for business and leisure stays. Enquire for availability.",
   alternates: { canonical: "/rooms" },
@@ -29,72 +30,62 @@ export default async function RoomsPage() {
         intro={intro}
         image="/images/hotel-room-teal.jpg"
         imageAlt="Rooms at Vela by Svasti"
+        meta="Rooms & suites · vip square, Raipur"
+        actions={
+          <>
+            <Link href="/enquire" className="btn-brass">
+              Enquire for availability
+            </Link>
+            <Link href="#room-types" className="btn-light-outline">
+              Browse room types
+            </Link>
+          </>
+        }
       />
 
-      <section className="bg-cream" aria-label="Room types">
-        <div className="shell py-16 lg:py-24">
-          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-            {PUBLIC_ROOM_TYPES.map((room) => (
-              <article key={room.id} className="group flex flex-col overflow-hidden rounded-xl border border-brass/30 bg-sand shadow-[0_8px_24px_rgba(48,21,8,0.09)] transition-shadow hover:shadow-[0_14px_32px_rgba(48,21,8,0.16)]">
-                <div className="relative aspect-[2/1] overflow-hidden bg-sand">
-                  <MediaImage
-                    src={room.image}
-                    alt={`${room.name} at Vela by Svasti`}
-                    sizes="(min-width: 1280px) 390px, (min-width: 640px) calc((100vw - 80px) / 2), 100vw"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
-                  />
-                  <span className="absolute left-5 top-5 rounded-full border border-white/45 bg-brass/95 px-4 py-2 text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-white shadow-sm">
-                    Room type
-                  </span>
-                </div>
-                <div className="flex flex-1 flex-col p-6 sm:p-7">
-                  <h2 className="display text-[1.8rem] text-ink">{room.name}</h2>
-                  <span className="mt-4 h-px w-20 bg-brass/70" aria-hidden="true" />
-                  <p className="mt-4 min-h-14 text-[0.98rem] leading-relaxed text-stone">{room.shortDescription}</p>
-                  <div className="mt-4 flex items-center gap-4 border-t border-brass/20 py-4">
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-9 w-9 shrink-0 text-brass-deep">
-                      <path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7M3 14h18M5 9V6h5a3 3 0 0 1 3 3M3 18v2m18-2v2" />
-                    </svg>
-                    <div className="h-10 w-px bg-brass/30" />
-                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" className="h-9 w-9 shrink-0 text-brass-deep">
-                      <circle cx="9" cy="7" r="3" /><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2" />
-                    </svg>
-                    <div>
-                      <p className="text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-stone">Sleeps</p>
-                      <p className="mt-0.5 font-display text-lg text-ink">Up to {room.maxOccupancy}</p>
-                    </div>
-                  </div>
-                  <Link href={`/enquire?room=${room.slug}`} className="mt-auto flex w-full items-center justify-center gap-3 rounded-lg border border-brass-deep bg-brass-deep px-5 py-4 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-ink">
-                    Enquire now <span aria-hidden="true" className="text-lg leading-none">→</span>
-                  </Link>
-                </div>
-              </article>
-            ))}
+      <section id="room-types" className="bg-cream section" aria-labelledby="room-types-heading">
+        <div className="shell">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              eyebrow="Room types"
+              index="01"
+              title="Choose your space"
+              body="Three room categories, each with the essentials taken care of. Every stay begins with a personal enquiry."
+              id="room-types-heading"
+            />
+            <div className="shrink-0 border border-line bg-sand px-6 py-5">
+              <p className="font-sans text-[0.58rem] font-semibold uppercase tracking-[0.24em] text-fog">
+                At a glance
+              </p>
+              <p className="display mt-2 text-2xl text-ink">70+ rooms</p>
+              <p className="mt-1 text-[0.8rem] text-stone">Business &amp; leisure stays</p>
+            </div>
           </div>
 
-          <aside className="mt-7 flex flex-col gap-6 rounded-xl border border-brass/30 bg-sand p-6 shadow-[0_6px_18px_rgba(48,21,8,0.07)] sm:flex-row sm:items-center sm:p-8">
-            <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-brass/10 text-brass-deep">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-10 w-10">
-                <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18" />
-              </svg>
-            </div>
-            <div className="hidden h-20 w-px bg-brass sm:block" aria-hidden="true" />
-            <div>
-              <p className="eyebrow text-brass-deep">Availability &amp; rates</p>
-              <p className="mt-2 max-w-4xl font-display text-lg leading-relaxed text-stone sm:text-xl">
-              Pricing and availability vary by date and are confirmed by our reservations team over
-              a call. Use{" "}
-              <Link href="/enquire" className="link-underline text-ink">
-                Enquire for Availability
-              </Link>{" "}
-              or{" "}
-              <Link href="/enquire" className="link-underline text-ink">
-                Request a Stay
-              </Link>{" "}
-              and we’ll get back to you personally.
-              </p>
-            </div>
-          </aside>
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {PUBLIC_ROOM_TYPES.map((room, index) => (
+              <RoomCard key={room.id} room={room} index={index} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-line bg-sand" aria-label="Availability and rates">
+        <div className="shell grid gap-8 py-14 lg:grid-cols-[0.9fr_1.4fr_auto] lg:items-center lg:gap-12 lg:py-16">
+          <div>
+            <p className="eyebrow">Availability &amp; rates</p>
+            <p className="display mt-3 text-[1.8rem] leading-tight text-ink">
+              Confirmed by a person, not an algorithm.
+            </p>
+          </div>
+          <p className="max-w-2xl text-[0.95rem] leading-[1.8] text-stone">
+            Pricing and availability vary by date. Share your dates and our reservations team will
+            call you to confirm what is available — this website does not take online bookings or
+            payments.
+          </p>
+          <Link href="/enquire" className="btn-primary shrink-0">
+            Request a stay
+          </Link>
         </div>
       </section>
 

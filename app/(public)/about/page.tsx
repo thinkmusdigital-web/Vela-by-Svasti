@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { MediaImage } from "@/components/site/MediaImage";
 import { PageHero } from "@/components/site/PageHero";
+import { SectionHeading } from "@/components/site/SectionHeading";
+import { Reveal } from "@/components/site/Reveal";
+import { ParallaxImage } from "@/components/site/ParallaxImage";
 import { CtaBand } from "@/components/site/CtaBand";
 import { getContentValue } from "@/lib/content";
 
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
 export default async function AboutPage() {
   const body = await getContentValue(
     "home.about_body",
-    "Vela by Svasti is a contemporary lifestyle hospitality destination at vip square, Raipur, Chhattisgarh.",
+    "Vela by Svasti is a contemporary lifestyle hospitality destination at vip square, Raipur, Chhattisgarh.\n\nWith more than 70 rooms, fine dining, a café, a premium bar, spa, gym, rooftop swimming pool and banquet facilities, Vela brings stays, meals, work, wellness and celebrations together under one roof.\n\nTime well spent — that is the promise behind every stay.",
   );
 
   const facilities = [
@@ -121,54 +123,114 @@ export default async function AboutPage() {
         intro="Stay in the Moment — a contemporary lifestyle hotel at vip square, Raipur, Chhattisgarh."
         image="/images/hotel-exterior.jpg"
         imageAlt="About Vela by Svasti"
+        meta="Time well spent · vip square, Raipur"
+        actions={
+          <>
+            <Link href="/enquire" className="btn-brass">
+              Enquire now
+            </Link>
+            <Link href="/rooms" className="btn-light-outline">
+              Explore rooms
+            </Link>
+          </>
+        }
       />
 
-      <section className="bg-cream" aria-label="About Vela by Svasti">
-        <div className="shell grid gap-12 py-16 lg:grid-cols-[1.4fr_1fr] lg:py-24">
+      <section className="bg-cream section" aria-labelledby="about-story">
+        <div className="shell grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <div>
-            <p className="eyebrow">Time Well Spent</p>
-            <div className="mt-6 max-w-prose space-y-5 whitespace-pre-line text-[1.02rem] leading-relaxed text-stone">
+            <SectionHeading
+              eyebrow="Time well spent"
+              index="01"
+              title="A contemporary address in Raipur"
+              id="about-story"
+            />
+            <div className="mt-7 max-w-prose whitespace-pre-line text-[1.02rem] leading-[1.85] text-stone">
               {body}
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/enquire" className="btn-primary">
-                Enquire Now
+                Enquire now
               </Link>
-              <Link href="/rooms" className="btn-outline">
-                Explore Rooms
+              <Link href="/experience" className="btn-outline">
+                Explore the experience
               </Link>
             </div>
           </div>
 
-          <aside className="border border-line bg-sand p-8 lg:self-start">
-            <p className="eyebrow">Under one roof</p>
-            <ul className="mt-6 space-y-3 border-t border-line pt-6">
-              {facilities.map((facility) => (
-                <li key={facility} className="flex items-start gap-3 text-[0.98rem] text-ink">
-                  <span className="mt-[3px] shrink-0 text-brass" aria-hidden="true">
-                    <FacilityIcon>{facilityIcons[facility]}</FacilityIcon>
-                  </span>
-                  {facility}
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <Reveal variant="clip" className="relative">
+            <ParallaxImage
+              src="/images/hotel-lobby.jpg"
+              alt="The lobby at Vela by Svasti"
+              className="aspect-[4/5] w-full"
+              sizes="(min-width: 1024px) 40vw, 92vw"
+              speed={60}
+            />
+            <div className="absolute -bottom-6 -left-4 hidden border border-line bg-cream p-5 sm:block lg:-left-8">
+              <p className="eyebrow">The idea</p>
+              <p className="display mt-2 max-w-[14rem] text-[1.35rem] leading-tight text-ink">
+                Stay, dine, meet, unwind, recharge, celebrate.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
 
-      <section className="relative bg-espresso" aria-label="Vela concept image">
-        <div className="relative min-h-[420px]">
-          <div className="absolute inset-0">
-            <MediaImage src="/images/hotel-corridor.jpg" alt="The Vela by Svasti concept" className="h-full w-full object-cover opacity-70" />
-            <div className="absolute inset-0 bg-gradient-to-r from-ink/80 to-ink/30" />
+      <section className="bg-sand section" aria-labelledby="about-facilities">
+        <div className="shell">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeading
+              eyebrow="Under one roof"
+              index="02"
+              title="Everything the stay needs"
+              body="The property brings the day's different parts together — a room, a table, a treatment, a celebration."
+              id="about-facilities"
+            />
+            <p className="max-w-sm text-[0.86rem] leading-relaxed text-fog">
+              Facilities reflect the property. Details, timings and access are confirmed with our
+              team.
+            </p>
           </div>
-          <div className="shell relative z-10 flex min-h-[420px] items-center">
-            <div className="max-w-lg">
-              <p className="eyebrow text-brass">The idea</p>
-              <p className="display mt-4 text-[clamp(1.8rem,4vw,3rem)] italic text-cream">
+
+          <ul className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {facilities.map((facility, index) => (
+              <li key={facility} className="flex flex-col justify-between bg-cream p-6 sm:p-7">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full border border-brass/40 text-brass-deep">
+                  <FacilityIcon>{facilityIcons[facility]}</FacilityIcon>
+                </span>
+                <div className="mt-8">
+                  <p className="font-sans text-[0.56rem] font-semibold uppercase tracking-[0.24em] text-fog">
+                    {String(index + 1).padStart(2, "0")}
+                  </p>
+                  <p className="display mt-1.5 text-[1.35rem] leading-tight text-ink">{facility}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="relative overflow-hidden bg-espresso text-cream" aria-label="The Vela idea">
+        <div className="relative min-h-[64svh]">
+          <ParallaxImage
+            src="/images/hotel-corridor.jpg"
+            alt="A corridor at Vela by Svasti"
+            className="absolute inset-0 h-full w-full"
+            sizes="100vw"
+            speed={70}
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-espresso/90 via-espresso/70 to-espresso/35" />
+          <div className="shell relative z-10 flex min-h-[64svh] items-center py-16">
+            <Reveal className="max-w-xl">
+              <p className="eyebrow-light">The idea</p>
+              <p className="display mt-5 text-[clamp(1.9rem,4.2vw,3.2rem)] italic leading-[1.12] text-cream">
                 “Stay, dine, meet, unwind, recharge, celebrate — time well spent, at Vela.”
               </p>
-            </div>
+              <p className="mt-6 max-w-md text-[0.95rem] leading-[1.8] text-cream/65">
+                An enquiry-based hotel. Rooms, rates and details are confirmed personally — never
+                invented on a screen.
+              </p>
+            </Reveal>
           </div>
         </div>
       </section>

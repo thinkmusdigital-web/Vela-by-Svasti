@@ -4,6 +4,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { GalleryGrid } from "@/components/site/GalleryGrid";
 import { getContentValue } from "@/lib/content";
+import { SOURCE_GALLERY } from "@/lib/gallery";
 
 export const revalidate = 300;
 
@@ -17,36 +18,39 @@ export const metadata: Metadata = {
 export default async function GalleryPage() {
   const intro = await getContentValue(
     "gallery.intro",
-    "A look around the property — add images from Admin → Gallery.",
+    "A look around the property — architecture, rooms, dining, wellness and the spaces in between.",
   );
 
   const gallery: Prisma.GalleryImageGetPayload<object>[] = []; // Deferred until a database is provisioned.
 
+  const images =
+    gallery.length > 0
+      ? gallery.map((image) => ({
+          id: image.id,
+          title: image.title,
+          alt: image.alt,
+          category: image.category,
+          url: image.url,
+        }))
+      : SOURCE_GALLERY;
+
   return (
     <>
-      <PageHero eyebrow="Gallery" title="A look around" intro={intro} />
-      <section className="bg-cream" aria-label="Gallery">
-        <div className="shell py-14 lg:py-20">
-          {gallery.length > 0 ? (
-            <GalleryGrid
-              images={gallery.map((image) => ({
-                id: image.id,
-                title: image.title,
-                alt: image.alt,
-                category: image.category,
-                url: image.url,
-              }))}
-            />
-          ) : (
-            <div className="border border-line bg-sand p-12 text-center">
-              <p className="display text-3xl text-ink">Gallery is being assembled</p>
-              <p className="mx-auto mt-4 max-w-md text-[0.95rem] text-stone">
-                Images will appear here as they are added from Admin → Gallery.
-              </p>
-            </div>
-          )}
+      <PageHero
+        eyebrow="Gallery"
+        title="A look around"
+        intro={intro}
+        image="/images/hotel-lobby-wide.jpg"
+        imageAlt="The lobby at Vela by Svasti"
+        meta={`${images.length} photographs · vip square, Raipur`}
+      />
+
+      <section className="bg-cream section" aria-label="Gallery">
+        <div className="shell">
+          <GalleryGrid images={images} />
         </div>
       </section>
+
       <CtaBand />
     </>
   );

@@ -1,68 +1,87 @@
 @import "tailwindcss";
 @import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
 @import "@fontsource/cormorant-garamond/500.css";
 @import "@fontsource/cormorant-garamond/600.css";
 @import "@fontsource/cormorant-garamond/700.css";
-@import "@fontsource/cormorant-garamond/400-italic.css";
 @import "@fontsource-variable/inter";
 
 @theme {
-  /* Exact colours sampled from the new VELA by Svasti logo artwork. */
-  --color-ink: #301508; /* deep brown — text and darkest surfaces */
-  --color-charcoal: #411f12; /* dark brown from the solid logo */
-  --color-espresso: #301508; /* dark brown — premium sections, footer */
-  --color-accent: #d88432; /* copper — primary CTA */
-  --color-accent-deep: #b7601b; /* deep copper — hover states */
-  --color-brass: #d88432; /* copper — borders, icons, accents */
-  --color-brass-deep: #8f4d18; /* deeper copper — legible small text on cream */
-  --color-clay: #864716; /* mid copper-brown from the logo gradient */
-  --color-parchment: #f8f0e1; /* cream from the light logo — soft highlights */
-  --color-cream: #faf1df; /* cream background from the logo */
-  --color-sand: #ffffff; /* white — clean card / panel surfaces */
-  --color-fog: #6f5138; /* muted warm brown text */
-  --color-stone: #411f12; /* dark brown body text */
-  --color-line: #e4cfae; /* champagne hairline */
-
-  /* Brand palette supplied for contact/WhatsApp accents. */
+  /* VELA by Svasti — luxury palette */
+  --color-ink: #2b1209; /* deep espresso — primary text and darkest surfaces */
+  --color-charcoal: #3b1713;
+  --color-espresso: #3b1713; /* deep espresso */
   --color-chocolate: #602c1b; /* dark chocolate brown */
-  --color-champagne: #f7f2e6; /* champagne cream */
-  --color-copper: #c99148; /* copper gold */
-  --color-burnt: #e58b37; /* burnt orange */
-  --color-champagne-gold: #f2d4a6; /* champagne gold */
-  --color-espresso-deep: #3b1713; /* deep espresso */
+  --color-accent: #e58b37; /* burnt orange — warm CTA accent */
+  --color-accent-deep: #b7601b;
+  --color-brass: #c99148; /* copper gold — borders, icons, accents */
+  --color-brass-deep: #8c5a22; /* legible small text on cream */
+  --color-clay: #864716;
+  --color-parchment: #f2e3c8;
+  --color-cream: #f7f2e6; /* champagne cream — page background */
+  --color-sand: #fbf7ef; /* warm panel surface */
+  --color-fog: #7c5c45;
+  --color-stone: #4a2b1c;
+  --color-line: #e6d5bb; /* champagne hairline */
+  --color-champagne: #f7f2e6;
+  --color-copper: #c99148;
+  --color-burnt: #e58b37;
+  --color-champagne-gold: #f2d4a6;
+  --color-espresso-deep: #3b1713;
 
   --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
 }
 
 :root {
-  /* Brand aliases mapped to the logo palette; gradients stay subtle. */
   --brand-brown: var(--color-ink);
   --brand-background: var(--color-cream);
   --brand-copper: var(--color-brass);
   --brand-copper-deep: var(--color-accent-deep);
   --brand-cream: var(--color-parchment);
-  --gradient-gold: linear-gradient(135deg, #f8f0e1 0%, #d88432 50%, #b7601b 100%);
-  --gradient-brown: linear-gradient(135deg, #411f12 0%, #301508 100%);
+  --gradient-gold: linear-gradient(135deg, #f8f0e1 0%, #c99148 50%, #8c5a22 100%);
+  --gradient-brown: linear-gradient(135deg, #3b1713 0%, #2b1209 100%);
+  --header-height: 4.5rem;
+  --ease-out-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-lux: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
   @apply bg-cream text-ink font-sans antialiased;
   text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+section[id],
+div[id] {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
 }
 
 ::selection {
   background: var(--color-brass);
-  color: var(--color-cream);
+  color: #fffaf0;
 }
 
 :focus-visible {
   outline: 2px solid var(--color-brass-deep);
-  outline-offset: 2px;
+  outline-offset: 3px;
+}
+
+/* Thin, warm scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-brass) 65%, transparent) transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -80,51 +99,71 @@ body {
 
 @layer components {
   .shell {
-    @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8;
+    @apply mx-auto w-full max-w-[86rem] px-5 sm:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-32;
   }
 
   .eyebrow {
-    @apply font-sans text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-brass-deep;
+    @apply font-sans text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-brass-deep;
+  }
+
+  .eyebrow-light {
+    @apply font-sans text-[0.68rem] font-semibold uppercase tracking-[0.32em] text-brass;
   }
 
   .display {
-    @apply font-display font-normal leading-[1.04] tracking-[-0.015em];
+    @apply font-display font-normal leading-[1.02] tracking-[-0.015em];
   }
 
   .h-section {
-    @apply font-display font-normal leading-[1.04] tracking-[-0.015em] text-[clamp(2rem,4vw,3.25rem)];
+    @apply font-display font-normal leading-[1.02] tracking-[-0.015em] text-[clamp(2.1rem,4.4vw,3.6rem)];
+  }
+
+  .h-hero {
+    @apply font-display font-normal leading-[0.98] tracking-[-0.02em] text-[clamp(2.8rem,7.5vw,6rem)];
+  }
+
+  .lede {
+    @apply text-[1.02rem] leading-[1.8] text-stone sm:text-[1.08rem];
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-center font-sans text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-center font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] transition-all duration-300 ease-out;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-center font-sans text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 bg-ink text-cream hover:bg-brass-deep active:bg-ink disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-center font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] transition-all duration-300 ease-out border border-ink bg-ink text-cream hover:border-brass hover:bg-brass hover:text-ink active:bg-ink disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-brass {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-center font-sans text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 bg-brass text-ink hover:bg-brass-deep hover:text-cream active:bg-brass disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-center font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] transition-all duration-300 ease-out border border-brass bg-brass text-ink hover:border-champagne-gold hover:bg-champagne-gold active:bg-brass disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-center font-sans text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 border border-brass text-ink hover:border-brass-deep hover:bg-brass-deep hover:text-cream active:bg-ink disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-center font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] transition-all duration-300 ease-out border border-stone/30 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-cream active:bg-ink disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-light-outline {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-center font-sans text-[0.75rem] font-semibold uppercase tracking-[0.22em] transition-colors duration-300 border border-parchment/50 text-cream hover:bg-parchment hover:text-ink active:bg-parchment/90 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2.5 px-7 py-4 text-center font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] transition-all duration-300 ease-out border border-cream/45 bg-transparent text-cream hover:border-champagne-gold hover:bg-champagne-gold hover:text-ink active:bg-champagne-gold disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:text-brass-deep;
   }
 
   .link-underline {
-    @apply underline decoration-brass decoration-2 underline-offset-4 hover:decoration-accent-deep transition-colors;
+    @apply underline decoration-brass/70 decoration-1 underline-offset-[6px] transition-colors hover:decoration-brass-deep hover:text-brass-deep;
   }
 
   .input-field {
-    @apply w-full border border-line bg-white px-4 py-3 text-[0.95rem] text-ink placeholder:text-fog focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/30 disabled:bg-cream disabled:text-fog;
+    @apply w-full border border-line bg-sand px-4 py-3.5 text-[0.95rem] text-ink placeholder:text-fog/70 transition-colors focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/25 disabled:bg-cream disabled:text-fog;
   }
 
   .label-field {
-    @apply mb-2 block font-sans text-[0.72rem] font-semibold uppercase tracking-[0.18em] text-stone;
+    @apply mb-2 block font-sans text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-stone;
   }
 
   .field-error {
@@ -134,33 +173,87 @@ body {
   .rule {
     @apply border-0 border-t border-line;
   }
+
+  .card-line {
+    @apply border border-line bg-sand;
+  }
+
+  .hover-zoom {
+    @apply transition-transform duration-[900ms] ease-out group-hover:scale-[1.045] motion-reduce:transition-none motion-reduce:group-hover:scale-100;
+  }
+
+  .arrow-link {
+    @apply inline-flex items-center gap-2 font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-ink transition-colors duration-300 hover:text-brass-deep;
+  }
+
+  .arrow-link svg {
+    @apply transition-transform duration-300 ease-out;
+  }
+
+  .arrow-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.16;
+    background-image: radial-gradient(rgba(255, 250, 240, 0.35) 0.5px, transparent 0.5px);
+    background-size: 3px 3px;
+    mix-blend-mode: soft-light;
+  }
 }
 
 /* Scroll reveal — applied via the Reveal client component. */
 .reveal-init {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(26px);
 }
 .reveal-in {
   opacity: 1;
   transform: none;
   transition:
-    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s var(--ease-out-lux),
+    transform 0.9s var(--ease-out-lux),
+    clip-path 1s var(--ease-out-lux);
+}
+
+.reveal-clip.reveal-init {
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+.reveal-clip.reveal-in {
+  clip-path: inset(0 0 0 0);
+}
+
+.reveal-fade.reveal-init {
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .reveal-init {
     opacity: 1;
     transform: none;
+    clip-path: none;
   }
 }
 
-/* New logo artwork — subtle entrance treatments. */
-@keyframes vela-fade-in {
+/* Cinematic hero entry */
+@keyframes vela-fade-up {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -168,26 +261,92 @@ body {
   }
 }
 
-.hero-logo {
-  animation: vela-fade-in 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes vela-logo-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
 }
 
-@keyframes vela-splash {
+@keyframes vela-line-grow {
   from {
-    opacity: 0;
-    transform: scale(0.94);
+    transform: scaleX(0);
   }
   to {
-    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes vela-hero-zoom {
+  from {
+    transform: scale(1.08);
+  }
+  to {
     transform: scale(1);
   }
 }
 
-.splash-logo {
-  animation: vela-splash 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+@keyframes vela-scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
 }
 
-/* Text effect — applied via the TextEffect client component (components/core/text-effect). */
+@keyframes vela-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.hero-logo {
+  animation: vela-logo-reveal 1.3s var(--ease-out-lux) both;
+}
+
+.hero-line {
+  transform-origin: left;
+  animation: vela-line-grow 1.1s var(--ease-out-lux) 0.15s both;
+}
+
+.hero-zoom {
+  animation: vela-hero-zoom 2.4s var(--ease-out-lux) both;
+}
+
+.scroll-cue {
+  animation: vela-scroll-cue 2.2s ease-in-out infinite;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: vela-marquee 42s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Text effect — applied via the TextEffect client component. */
 @keyframes te-fade {
   from {
     opacity: 0;
@@ -211,7 +370,7 @@ body {
 @keyframes te-slide {
   from {
     opacity: 0;
-    transform: translateY(0.35em);
+    transform: translateY(0.4em);
   }
   to {
     opacity: 1;
@@ -222,7 +381,7 @@ body {
 [data-te-state="animate"] .te-unit {
   animation-name: te-fade;
   animation-duration: var(--te-duration, 380ms);
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-timing-function: var(--ease-out-lux);
   animation-fill-mode: both;
   animation-delay: calc(var(--te-delay, 0ms) + var(--te-i, 0) * var(--te-stagger, 20ms));
 }
@@ -245,5 +404,75 @@ body {
     opacity: 1 !important;
     filter: none !important;
     transform: none !important;
+  }
+}
+
+/* Masonry columns for the gallery */
+.masonry {
+  column-gap: 1rem;
+  columns: 1;
+}
+@media (min-width: 640px) {
+  .masonry {
+    columns: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .masonry {
+    columns: 3;
+    column-gap: 1.25rem;
+  }
+}
+.masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+}
+@media (min-width: 1024px) {
+  .masonry > * {
+    margin-bottom: 1.25rem;
+  }
+}
+
+/* Page transition — applied via app/(public)/template.tsx */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-enter {
+  animation: page-enter 0.55s var(--ease-out-lux) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation: none;
+  }
+}
+
+/* Dialog entry */
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.lightbox-panel {
+  animation: dialog-in 0.35s var(--ease-out-lux) both;
+}
+
+/* Hide video for reduced motion users — poster/image remains */
+@media (prefers-reduced-motion: reduce) {
+  .motion-video {
+    display: none !important;
   }
 }

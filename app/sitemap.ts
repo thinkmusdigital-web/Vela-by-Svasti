@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { PUBLIC_ROOM_TYPES } from "@/lib/room-types";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -29,5 +30,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: route === "" ? 1 : 0.7,
   }));
 
-  return routes;
+  const roomRoutes: MetadataRoute.Sitemap = PUBLIC_ROOM_TYPES.map((room) => ({
+    url: `${SITE_URL}/rooms/${room.slug}`,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...routes, ...roomRoutes];
 }

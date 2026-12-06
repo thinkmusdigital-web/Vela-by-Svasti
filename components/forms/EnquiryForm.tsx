@@ -168,7 +168,7 @@ export function EnquiryForm({
       onSubmit={handleSubmit}
       noValidate
       aria-labelledby={formId}
-      className="border border-line bg-white p-6 sm:p-8"
+      className="border border-line bg-sand p-6 sm:p-9"
     >
       <h2 id={formId} className="display text-3xl text-ink">
         {heading ?? (isEvent ? "Event Enquiry" : isGeneral ? "Send us a message" : "Request a Stay")}
@@ -176,7 +176,7 @@ export function EnquiryForm({
       {intro && <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{intro}</p>}
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
-        <Field label={FIELDS.customerName} error={fieldErrors.customerName} className="sm:col-span-1" required>
+        <Field label={FIELDS.customerName} htmlFor="customerName" error={fieldErrors.customerName} className="sm:col-span-1" required>
           <input
             id="customerName"
             name="customerName"
@@ -188,7 +188,7 @@ export function EnquiryForm({
             placeholder="e.g. Rahul Sharma"
           />
         </Field>
-        <Field label={FIELDS.mobileNumber} error={fieldErrors.mobileNumber} required>
+        <Field label={FIELDS.mobileNumber} htmlFor="mobileNumber" error={fieldErrors.mobileNumber} required>
           <input
             id="mobileNumber"
             name="mobileNumber"
@@ -201,7 +201,7 @@ export function EnquiryForm({
             placeholder="10-digit mobile number"
           />
         </Field>
-        <Field label={FIELDS.email} error={fieldErrors.email} className="sm:col-span-2" required>
+        <Field label={FIELDS.email} htmlFor="email" error={fieldErrors.email} className="sm:col-span-2" required>
           <input
             id="email"
             name="email"
@@ -217,6 +217,7 @@ export function EnquiryForm({
         {isGeneral ? (
           <Field
             label="Your message"
+            htmlFor="specialRequest"
             error={fieldErrors.specialRequest}
             className="sm:col-span-2"
             required
@@ -233,7 +234,7 @@ export function EnquiryForm({
           </Field>
         ) : (
           <>
-            <Field label={isEvent ? "Preferred date" : FIELDS.checkInDate} error={fieldErrors.checkInDate} required>
+            <Field label={isEvent ? "Preferred date" : FIELDS.checkInDate} htmlFor="checkInDate" error={fieldErrors.checkInDate} required>
               <input
                 id="checkInDate"
                 name="checkInDate"
@@ -243,7 +244,7 @@ export function EnquiryForm({
                 className="input-field"
               />
             </Field>
-            <Field label={isEvent ? "End date (optional)" : FIELDS.checkOutDate} error={fieldErrors.checkOutDate} required={!isEvent}>
+            <Field label={isEvent ? "End date (optional)" : FIELDS.checkOutDate} htmlFor="checkOutDate" error={fieldErrors.checkOutDate} required={!isEvent}>
               <input
                 id="checkOutDate"
                 name="checkOutDate"
@@ -256,7 +257,7 @@ export function EnquiryForm({
 
             {isEvent ? (
               <>
-                <Field label={FIELDS.eventType} error={fieldErrors.eventType} required>
+                <Field label={FIELDS.eventType} htmlFor="eventType" error={fieldErrors.eventType} required>
                   <select
                     id="eventType"
                     name="eventType"
@@ -273,7 +274,7 @@ export function EnquiryForm({
                     ))}
                   </select>
                 </Field>
-                <Field label={FIELDS.expectedGuests} error={fieldErrors.expectedGuests}>
+                <Field label={FIELDS.expectedGuests} htmlFor="expectedGuests" error={fieldErrors.expectedGuests}>
                   <input
                     id="expectedGuests"
                     name="expectedGuests"
@@ -288,6 +289,7 @@ export function EnquiryForm({
                 </Field>
                 <Field
                   label="Your message"
+                  htmlFor="specialRequest"
                   error={fieldErrors.specialRequest}
                   className="sm:col-span-2"
                 >
@@ -303,7 +305,7 @@ export function EnquiryForm({
               </>
             ) : (
               <>
-                <Field label={FIELDS.adults} error={fieldErrors.adults}>
+                <Field label={FIELDS.adults} htmlFor="adults" error={fieldErrors.adults}>
                   <input
                     id="adults"
                     name="adults"
@@ -315,7 +317,7 @@ export function EnquiryForm({
                     className="input-field"
                   />
                 </Field>
-                <Field label={FIELDS.children} error={fieldErrors.children}>
+                <Field label={FIELDS.children} htmlFor="children" error={fieldErrors.children}>
                   <input
                     id="children"
                     name="children"
@@ -327,7 +329,7 @@ export function EnquiryForm({
                     className="input-field"
                   />
                 </Field>
-                <Field label={FIELDS.roomTypeId} error={fieldErrors.roomTypeId}>
+                <Field label={FIELDS.roomTypeId} htmlFor="roomTypeId" error={fieldErrors.roomTypeId}>
                   <select
                     id="roomTypeId"
                     name="roomTypeId"
@@ -342,7 +344,7 @@ export function EnquiryForm({
                     ))}
                   </select>
                 </Field>
-                <Field label={FIELDS.numberOfRooms} error={fieldErrors.numberOfRooms}>
+                <Field label={FIELDS.numberOfRooms} htmlFor="numberOfRooms" error={fieldErrors.numberOfRooms}>
                   <input
                     id="numberOfRooms"
                     name="numberOfRooms"
@@ -354,8 +356,9 @@ export function EnquiryForm({
                     className="input-field"
                   />
                 </Field>
-                <Field label={FIELDS.purposeOfStay} error={fieldErrors.purposeOfStay} className="sm:col-span-2">
-                  <div className="flex flex-wrap gap-2">
+                <fieldset className="sm:col-span-2">
+                  <legend className="label-field">{FIELDS.purposeOfStay}</legend>
+                  <div className="mt-2 flex flex-wrap gap-2">
                     {PURPOSES_OF_STAY.map((purpose) => (
                       <label key={purpose} className="flex items-center gap-2 border border-line bg-sand px-4 py-2.5 text-[0.9rem] text-ink has-[:checked]:border-brass-deep has-[:checked]:bg-brass/10">
                         <input type="radio" name="purposeOfStay" value={purpose} className="sr-only" />
@@ -363,7 +366,12 @@ export function EnquiryForm({
                       </label>
                     ))}
                   </div>
-                </Field>
+                  {fieldErrors.purposeOfStay && (
+                    <p className="field-error" role="alert">
+                      {fieldErrors.purposeOfStay}
+                    </p>
+                  )}
+                </fieldset>
               </>
             )}
           </>
@@ -371,6 +379,7 @@ export function EnquiryForm({
 
         <Field
           label={FIELDS.specialRequest}
+          htmlFor="specialRequestStay"
           error={fieldErrors.specialRequest}
           className={`${isEvent || isGeneral ? "hidden" : "sm:col-span-2"}`}
         >
@@ -414,13 +423,13 @@ export function EnquiryForm({
             </button>
             {showOptional && (
               <div className="mt-5 grid gap-5 sm:grid-cols-3">
-                <Field label={FIELDS.companyName} error={fieldErrors.companyName}>
+                <Field label={FIELDS.companyName} htmlFor="companyName" error={fieldErrors.companyName}>
                   <input id="companyName" name="companyName" type="text" autoComplete="organization" className="input-field" />
                 </Field>
-                <Field label={FIELDS.approximateBudget} error={fieldErrors.approximateBudget}>
+                <Field label={FIELDS.approximateBudget} htmlFor="approximateBudget" error={fieldErrors.approximateBudget}>
                   <input id="approximateBudget" name="approximateBudget" type="text" className="input-field" placeholder="e.g. ₹8,000–₹12,000 / night" />
                 </Field>
-                <Field label={FIELDS.preferredCallTime} error={fieldErrors.preferredCallTime}>
+                <Field label={FIELDS.preferredCallTime} htmlFor="preferredCallTime" error={fieldErrors.preferredCallTime}>
                   <input id="preferredCallTime" name="preferredCallTime" type="text" className="input-field" placeholder="e.g. 10am–12pm" />
                 </Field>
               </div>
@@ -463,12 +472,15 @@ export function EnquiryForm({
 
 function Field({
   label,
+  htmlFor,
   error,
   required = false,
   className = "",
   children,
 }: {
   label: string;
+  /** When the field wraps a single input, associate the label with it. */
+  htmlFor?: string;
   error?: string;
   required?: boolean;
   className?: string;
@@ -477,9 +489,15 @@ function Field({
   return (
     <div className={className}>
       <div className="flex items-baseline justify-between">
-        <span className="label-field">
-          {label} {required && <span className="text-brass-deep" aria-hidden="true">*</span>}
-        </span>
+        {htmlFor ? (
+          <label htmlFor={htmlFor} className="label-field">
+            {label} {required && <span className="text-brass-deep" aria-hidden="true">*</span>}
+          </label>
+        ) : (
+          <span className="label-field">
+            {label} {required && <span className="text-brass-deep" aria-hidden="true">*</span>}
+          </span>
+        )}
       </div>
       {children}
       {error && (

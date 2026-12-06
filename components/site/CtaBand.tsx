@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getContactDetails, getContentValue } from "@/lib/content";
 import { ContactLinks } from "@/components/site/ContactLinks";
+import { MediaImage } from "@/components/site/MediaImage";
 import { TextEffect } from "@/components/core/text-effect";
 
 export async function CtaBand() {
@@ -11,19 +12,29 @@ export async function CtaBand() {
   );
 
   return (
-    <section className="bg-ink text-cream" aria-labelledby="cta-heading">
-      <div className="shell py-20 text-center sm:py-28">
-        <p className="eyebrow mb-5 text-brass">Plan Your Stay</p>
+    <section className="relative overflow-hidden bg-espresso text-cream" aria-labelledby="cta-heading">
+      <div className="absolute inset-0">
+        <MediaImage
+          src="/images/hotel-lobby-wide.jpg"
+          alt=""
+          sizes="100vw"
+          className="h-full w-full object-cover opacity-30"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-espresso/80 via-espresso/70 to-espresso" />
+      </div>
+
+      <div className="shell relative z-10 py-24 text-center sm:py-32">
+        <p className="eyebrow-light mb-6">Plan your stay</p>
         <h2
           id="cta-heading"
-          className="display mx-auto max-w-3xl text-[clamp(2.2rem,5vw,3.6rem)] text-cream"
+          className="display mx-auto max-w-4xl text-[clamp(2.4rem,6vw,4.8rem)] text-cream"
         >
-          <TextEffect inView per="char">
+          <TextEffect inView per="char" stagger={14}>
             Ready for time well spent?
           </TextEffect>
         </h2>
-        <p className="mx-auto mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-cream/75">
-          <TextEffect inView per="word" stagger={26} delay={100}>
+        <p className="mx-auto mt-6 max-w-2xl text-[1.02rem] leading-[1.8] text-cream/72">
+          <TextEffect inView per="word" stagger={18} delay={100}>
             {body}
           </TextEffect>
         </p>
@@ -35,8 +46,8 @@ export async function CtaBand() {
             Explore Rooms
           </Link>
         </div>
-        <div className="mt-8">
-          <p className="text-[0.85rem] uppercase tracking-[0.2em] text-cream/60">
+        <div className="mt-10">
+          <p className="font-sans text-[0.62rem] font-semibold uppercase tracking-[0.28em] text-cream/45">
             Or reach us directly
           </p>
           <ContactLinks
@@ -45,7 +56,7 @@ export async function CtaBand() {
             layout="inline"
             showEmail={false}
             showDirections={false}
-            className="mt-3 justify-center"
+            className="mt-4 justify-center"
           />
         </div>
       </div>

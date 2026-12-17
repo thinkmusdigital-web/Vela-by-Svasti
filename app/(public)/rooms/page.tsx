@@ -11,7 +11,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Rooms",
   description:
-    "Explore rooms at Vela by Svasti, vip square, Raipur — more than 70 rooms for business and leisure stays. Enquire for availability.",
+    "Explore rooms at Vela by Svasti, VIP Square, Raipur — more than 70 rooms for business and leisure stays. Enquire for availability.",
   alternates: { canonical: "/rooms" },
 };
 

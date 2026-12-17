@@ -19,7 +19,7 @@ export async function Footer() {
           <Logo variant="dark-surface" layout="full" height={136} />
           <p className="display mt-6 text-[1.6rem] text-ink">{tagline}</p>
           <p className="mt-3 max-w-sm text-[0.9rem] leading-relaxed text-stone">
-            Contemporary lifestyle hospitality at vip square, Raipur — stays, dining, wellness and
+            Contemporary lifestyle hospitality at VIP Square, Raipur — stays, dining, wellness and
             celebrations.
           </p>
           {contact.socials.length > 0 && (

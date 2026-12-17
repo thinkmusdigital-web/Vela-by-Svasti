@@ -343,7 +343,7 @@ export function Header() {
               Enquire Now
             </Link>
             <p className="pt-2 text-[0.8rem] uppercase tracking-[0.2em] text-fog">
-              vip square · Raipur · Chhattisgarh
+              VIP Square · Raipur · Chhattisgarh
             </p>
           </div>
         </nav>

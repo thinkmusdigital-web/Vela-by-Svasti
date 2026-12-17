@@ -1,6 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { isHttpUrl, safeEmbedUrl } from "@/lib/url";
+import { getPhoneHref, getWhatsAppHref, HOTEL_CONTACT } from "@/lib/hotel-contact";
 
 export const getContentMap = cache(async (): Promise<Record<string, string>> => {
   // Public site is database-free for the initial deployment. Values supplied
@@ -28,8 +29,10 @@ export async function getContentJson<T>(key: string, fallback: T): Promise<T> {
 export interface ContactDetails {
   address: string;
   phone: string;
+  phoneHref: string;
   email: string;
   whatsapp: string;
+  whatsappHref: string;
   mapEmbedUrl: string;
   directionsUrl: string;
   socials: { label: string; url: string }[];
@@ -38,6 +41,8 @@ export interface ContactDetails {
 export const getContactDetails = cache(async (): Promise<ContactDetails> => {
   const map = await getContentMap();
   const address = map["contact.address"] || "VIP Square, Raipur, Chhattisgarh";
+  const phone = map["contact.phone"]?.trim() || HOTEL_CONTACT.salesPhone.display;
+  const whatsapp = map["contact.whatsapp"]?.trim() || HOTEL_CONTACT.whatsapp.display;
 
   // Admin-editable URLs are allow-listed at render time: non-http(s) values
   // (e.g. javascript:) are dropped so they can never become active code.
@@ -56,9 +61,14 @@ export const getContactDetails = cache(async (): Promise<ContactDetails> => {
 
   return {
     address,
-    phone: map["contact.phone"] || "",
+    phone,
+    phoneHref:
+      phone === HOTEL_CONTACT.salesPhone.display
+        ? HOTEL_CONTACT.salesPhone.href
+        : getPhoneHref(phone),
     email: map["contact.email"] || "",
-    whatsapp: map["contact.whatsapp"] || "",
+    whatsapp,
+    whatsappHref: getWhatsAppHref(whatsapp),
     mapEmbedUrl,
     directionsUrl,
     socials,

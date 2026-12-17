@@ -4,11 +4,12 @@ import { can } from "@/lib/rbac";
 import { prisma } from "@/lib/db";
 import { SettingsEditor } from "@/components/admin/settings-editor";
 import { PageHeader } from "@/components/admin/ui";
+import { HOTEL_CONTACT } from "@/lib/hotel-contact";
 
 export const dynamic = "force-dynamic";
 
 const CONTACT_KEYS: { key: string; label: string; group: string }[] = [
-  { key: "contact.phone", label: "Front desk phone", group: "contact" },
+  { key: "contact.phone", label: "Sales phone", group: "contact" },
   { key: "contact.whatsapp", label: "WhatsApp number", group: "contact" },
   { key: "contact.email", label: "Reservations email", group: "contact" },
   { key: "contact.address", label: "Address line", group: "contact" },
@@ -39,7 +40,9 @@ export default async function SettingsPage() {
   const contentMap = Object.fromEntries(contentRows.map((row) => [row.key, row.value]));
   const contact = CONTACT_KEYS.map((item) => ({
     ...item,
-    value: contentMap[item.key] ?? "",
+    value:
+      contentMap[item.key] ||
+      (item.key === "contact.phone" ? HOTEL_CONTACT.salesPhone.display : ""),
   }));
 
   const system = systemRows.map((row) => ({

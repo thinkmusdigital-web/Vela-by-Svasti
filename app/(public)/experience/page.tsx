@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const PILLARS = [
   { title: "Stay", phrase: "Rest in rooms that feel like a pause.", href: "/rooms" },
-  { title: "Dine", phrase: "Gather — restaurant, café and bar.", href: "/dine" },
+  { title: "Dine", phrase: "Hibachi, Kohii and the bar.", href: "/dine" },
   { title: "Meet", phrase: "Hold it well. Meetings, conferences, banquets.", href: "/events" },
   { title: "Unwind", phrase: "Treatments at the spa, stillness on purpose.", href: "/wellness" },
   { title: "Recharge", phrase: "The gym, then the rooftop pool.", href: "/leisure" },

@@ -10,6 +10,8 @@ import { TextEffect } from "@/components/core/text-effect";
 import { Testimonials } from "@/components/site/Testimonials";
 import { Logo } from "@/components/site/Logo";
 import { getContentValue, getContactDetails } from "@/lib/content";
+import { getDiningVenueSettings } from "@/lib/dining-venues";
+import { ContactLinks } from "@/components/site/ContactLinks";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
@@ -77,7 +79,7 @@ export default async function HomePage() {
     ),
     getContentValue(
       "home.dining_body",
-      "A fine dining restaurant, a relaxed café and a premium bar — three ways to gather at the table.",
+      "Hibachi, Kohii and the bar at Vela by Svasti.",
     ),
     getContentValue(
       "home.wellness_body",
@@ -105,6 +107,7 @@ export default async function HomePage() {
     getContactDetails(),
     getContentValue("brand.concept", "Time Well Spent"),
   ]);
+  const diningVenues = await getDiningVenueSettings();
 
   const experiences = [
     { title: "Stay", href: "/rooms" },
@@ -247,10 +250,22 @@ export default async function HomePage() {
           />
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             {[
-              { image: "/images/hotel-restaurant.jpg", label: "Fine Dining", body: "An unhurried restaurant experience.", href: "/dine" },
-              { image: "/images/hotel-cafe.jpg", label: "Café", body: "Slow mornings and working lunches.", href: "/dine" },
+              {
+                image: "/images/hibachi-menu.jpg",
+                label: diningVenues.restaurant.name,
+                body: "Onboard restaurant at Vela by Svasti.",
+                href: diningVenues.restaurant.href,
+                visible: diningVenues.restaurant.visible,
+              },
+              {
+                image: "/images/hotel-cafe.jpg",
+                label: diningVenues.cafe.name,
+                body: "Café at Vela by Svasti.",
+                href: diningVenues.cafe.href,
+                visible: diningVenues.cafe.visible,
+              },
               { image: "/images/hotel-bar.jpg", label: "Bar", body: "A premium bar to end the day well.", href: "/dine" },
-            ].map((item) => (
+            ].filter((item) => item.visible !== false).map((item) => (
               <Link key={item.label} href={item.href} className="group">
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <MediaImage
@@ -482,6 +497,11 @@ export default async function HomePage() {
               id="home-location"
             />
             <address className="mt-2 text-[1.05rem] not-italic text-ink">{contact.address}</address>
+            <ContactLinks
+              contact={contact}
+              className="mt-4 flex flex-wrap gap-x-5 gap-y-3"
+              linkClassName="link-underline text-ink"
+            />
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/location" className="btn-primary">
                 Visit Location Page

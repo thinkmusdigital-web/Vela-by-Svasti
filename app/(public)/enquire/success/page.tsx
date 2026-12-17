@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getContactDetails } from "@/lib/content";
+import { ContactLinks } from "@/components/site/ContactLinks";
 
 export const metadata: Metadata = {
   title: "Enquiry Received",
@@ -56,13 +57,12 @@ export default async function EnquirySuccessPage({ searchParams }: PageProps) {
             </Link>
           </div>
 
-          {contact.phone && (
-            <p className="mt-8 text-[0.82rem] uppercase tracking-[0.18em] text-fog">
-              Need us sooner?{" "}
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="text-brass-deep">
-                {contact.phone}
-              </a>
-            </p>
+          {(contact.phone || contact.whatsapp) && (
+            <ContactLinks
+              contact={contact}
+              className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[0.82rem] uppercase tracking-[0.18em] text-fog"
+              linkClassName="text-brass-deep"
+            />
           )}
         </div>
       </div>

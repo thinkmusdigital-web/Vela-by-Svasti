@@ -4,6 +4,7 @@ import { MediaImage } from "@/components/site/MediaImage";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { getContactDetails, getContentValue } from "@/lib/content";
+import { ContactLinks } from "@/components/site/ContactLinks";
 
 export const revalidate = 300;
 
@@ -41,13 +42,11 @@ export default async function LocationPage() {
               {contact.address}
             </address>
             <div className="mt-6 space-y-3">
-              {contact.phone && (
-                <p>
-                  <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="link-underline text-ink">
-                    {contact.phone}
-                  </a>
-                </p>
-              )}
+              <ContactLinks
+                contact={contact}
+                className="flex flex-col gap-3"
+                linkClassName="link-underline text-ink"
+              />
               {contact.email && (
                 <p>
                   <a href={`mailto:${contact.email}`} className="link-underline text-ink">

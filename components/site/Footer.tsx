@@ -2,15 +2,12 @@ import Link from "next/link";
 import { getContactDetails, getContentValue } from "@/lib/content";
 import { EXPERIENCE_MENU } from "@/lib/constants";
 import { Logo } from "@/components/site/Logo";
+import { ContactLinks } from "@/components/site/ContactLinks";
 
 export async function Footer() {
   const contact = await getContactDetails();
   const tagline = await getContentValue("brand.tagline", "Stay in the Moment.");
   const footerNote = await getContentValue("footer.note", "Vela by Svasti — Stay in the Moment.");
-
-  const whatsappHref = contact.whatsapp
-    ? `https://wa.me/${contact.whatsapp.replace(/[^\d]/g, "")}`
-    : null;
 
   return (
     <footer className="border-t border-line bg-sand">
@@ -85,19 +82,14 @@ export async function Footer() {
         <div>
           <p className="eyebrow mb-5">Contact</p>
           <div className="flex flex-col gap-2 text-[0.92rem]">
-            {contact.phone && (
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="link-underline text-ink">
-                {contact.phone}
-              </a>
-            )}
+            <ContactLinks
+              contact={contact}
+              className="flex flex-col gap-2"
+              linkClassName="link-underline text-ink"
+            />
             {contact.email && (
               <a href={`mailto:${contact.email}`} className="link-underline text-ink">
                 {contact.email}
-              </a>
-            )}
-            {whatsappHref && (
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="link-underline text-ink">
-                WhatsApp
               </a>
             )}
             <Link href="/enquire" className="link-underline text-ink">

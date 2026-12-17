@@ -1,6 +1,7 @@
 /* eslint-disable no-console */
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcryptjs";
+import { HOTEL_CONTACT } from "../lib/hotel-contact";
 
 const prisma = new PrismaClient();
 
@@ -39,7 +40,12 @@ const CONTENT: ContentSeed[] = [
     value: "VIP Square, Raipur, Chhattisgarh",
     group: "Contact",
   },
-  { key: "contact.phone", label: "Phone number", value: "", group: "Contact" },
+  {
+    key: "contact.phone",
+    label: "Sales phone",
+    value: HOTEL_CONTACT.salesPhone.display,
+    group: "Contact",
+  },
   { key: "contact.email", label: "Email address", value: "", group: "Contact" },
   { key: "contact.whatsapp", label: "WhatsApp number", value: "", group: "Contact" },
   {
@@ -120,8 +126,7 @@ const CONTENT: ContentSeed[] = [
   {
     key: "home.dining_body",
     label: "Dining section body",
-    value:
-      "A fine dining restaurant, a relaxed café and a premium bar — three ways to gather at the table.",
+    value: "Hibachi, Kohii and the bar at Vela by Svasti.",
     group: "Home page",
     type: "textarea",
   },
@@ -192,18 +197,54 @@ const CONTENT: ContentSeed[] = [
 
   // Dine
   {
+    key: "dine.restaurant_name",
+    label: "Restaurant name",
+    value: "Hibachi",
+    group: "Dine",
+  },
+  {
+    key: "dine.restaurant_visible",
+    label: "Show restaurant",
+    value: "true",
+    group: "Dine",
+    type: "boolean",
+  },
+  {
+    key: "dine.restaurant_link",
+    label: "Restaurant detail link",
+    value: "/dine#hibachi",
+    group: "Dine",
+  },
+  {
+    key: "dine.cafe_name",
+    label: "Café name",
+    value: "Kohii",
+    group: "Dine",
+  },
+  {
+    key: "dine.cafe_visible",
+    label: "Show café",
+    value: "true",
+    group: "Dine",
+    type: "boolean",
+  },
+  {
+    key: "dine.cafe_link",
+    label: "Café detail link",
+    value: "/dine#kohii",
+    group: "Dine",
+  },
+  {
     key: "dine.restaurant_body",
-    label: "Fine dining body",
-    value:
-      "An unhurried fine dining experience at Vela. Menu, seating and operating hours will be published here once confirmed.",
+    label: "Hibachi approved description",
+    value: "",
     group: "Dine",
     type: "textarea",
   },
   {
     key: "dine.cafe_body",
-    label: "Café body",
-    value:
-      "A café for slow mornings, working lunches and catch-ups over coffee. Details will be published here once confirmed.",
+    label: "Kohii approved description",
+    value: "",
     group: "Dine",
     type: "textarea",
   },
